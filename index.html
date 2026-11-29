@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src https://geocoding-api.open-meteo.com https://air-quality-api.open-meteo.com">
+  <meta name="referrer" content="no-referrer">
+  <title>Smog Helper: daily plan for your home</title>
+  <meta name="description" content="Enter today's AQI and your household details to get a practical, explained plan for winter smog.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#plan-form">Skip to the form</a>
+  <header>
+    <h1>What should my family do about the air today?</h1>
+    <p>Enter today's AQI and a few household details. You get a short plan, with the reason behind every step.</p>
+  </header>
+  <main>
+    <noscript><p class="error">This tool needs JavaScript. Please enable it to get your plan.</p></noscript>
+    <form id="plan-form" novalidate>
+      <div class="field">
+        <label for="city">City (optional, for live air quality)</label>
+        <div class="row">
+          <input id="city" name="city" type="text" maxlength="80" autocomplete="address-level2" placeholder="e.g. Jodhpur">
+          <button type="button" id="lookup">Get live AQI</button>
+        </div>
+        <p id="status" class="hint" role="status"></p>
+      </div>
+
+      <div class="field">
+        <label for="aqi">Today's AQI</label>
+        <input id="aqi" name="aqi" type="number" inputmode="numeric" min="0" max="999" required aria-describedby="aqi-hint error">
+        <p id="aqi-hint" class="hint">Fill this from the live lookup, your local AQI app or the CPCB website.</p>
+        <p id="error" class="error" role="alert"></p>
+      </div>
+
+      <fieldset>
+        <legend>Who lives at home?</legend>
+        <label><input type="checkbox" name="children"> Children under 12</label>
+        <label><input type="checkbox" name="elderly"> Adults over 60</label>
+        <label><input type="checkbox" name="respiratory"> Someone with asthma, heart or lung conditions</label>
+        <label><input type="checkbox" name="pregnant"> Someone who is pregnant</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your home</legend>
+        <label><input type="checkbox" name="purifier"> We have an air purifier</label>
+        <label><input type="checkbox" name="gasCooking"> We cook on a gas stove or with a chulha</label>
+        <label><input type="checkbox" name="solidFuelHeating"> We heat rooms by burning wood, coal or charcoal</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Daily commute</legend>
+        <div class="field">
+          <label for="commuteMode">How do you travel?</label>
+          <select id="commuteMode" name="commuteMode"></select>
+        </div>
+        <div class="field">
+          <label for="commuteKm">One-way distance (km)</label>
+          <input id="commuteKm" name="commuteKm" type="number" inputmode="decimal" min="0" max="200" step="0.5" value="8">
+        </div>
+      </fieldset>
+
+      <button type="submit">Make my plan</button>
+    </form>
+
+    <div id="results" tabindex="-1" aria-live="polite"></div>
+  </main>
+  <footer>
+    <p>General guidance based on CPCB AQI bands. It is not medical advice. If symptoms worry you, speak to a doctor.</p>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
